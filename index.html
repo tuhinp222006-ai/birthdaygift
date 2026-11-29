@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PLS ACCEPT THE GIFT — Birthday Surprise for Pompy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-paper: #f8f6f2;
+      --ink-dark: #1d1a1f;
+      --border-ink: #23191e;
+      --btn-orange-top: #f35326;
+      --btn-orange-bot: #d9380f;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: 'Fredoka', 'Inter', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    .notebook-bg {
+      background-image:
+        linear-gradient(to right, rgba(203, 213, 225, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.35) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.985);
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      padding: 1.25rem;
+    }
+
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    .retro-btn {
+      background: linear-gradient(180deg, var(--btn-orange-top) 0%, var(--btn-orange-bot) 100%);
+      border: 3px solid var(--border-ink);
+      box-shadow: 0 5px 0 var(--border-ink), 0 10px 18px rgba(217, 56, 15, 0.25);
+      border-radius: 999px;
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .retro-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--border-ink), 0 14px 22px rgba(217, 56, 15, 0.3);
+    }
+
+    .retro-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--border-ink);
+    }
+
+    @keyframes penguinHop {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      35% {
+        transform: translateY(-10px) rotate(-2deg);
+      }
+      70% {
+        transform: translateY(-3px) rotate(2deg);
+      }
+    }
+
+    .penguin-hop {
+      animation: penguinHop 2.2s ease-in-out infinite;
+    }
+
+    @keyframes sadShake {
+      0%, 100% {
+        transform: rotate(-4deg) translateY(0);
+      }
+      50% {
+        transform: rotate(4deg) translateY(4px);
+      }
+    }
+
+    .sad-shake {
+      animation: sadShake 1.3s ease-in-out infinite;
+    }
+
+    @keyframes heartFloat {
+      0% {
+        transform: translateY(0) scale(0.7);
+        opacity: 0;
+      }
+      35% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-38px) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .floating-heart {
+      animation: heartFloat 2.1s ease-out infinite;
+    }
+
+    .penguin-choice {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    }
+
+    .penguin-choice:hover {
+      transform: translateY(-10px) scale(1.04);
+    }
+
+    .penguin-choice.visited .visited-badge {
+      opacity: 1;
+    }
+
+    @keyframes hugLeft {
+      0%, 100% {
+        transform: translateX(0) rotate(0deg);
+      }
+      50% {
+        transform: translateX(22px) rotate(4deg);
+      }
+    }
+
+    @keyframes hugRight {
+      0%, 100% {
+        transform: translateX(0) rotate(0deg);
+      }
+      50% {
+        transform: translateX(-22px) rotate(-4deg);
+      }
+    }
+
+    .hug-left {
+      animation: hugLeft 1.7s ease-in-out infinite;
+    }
+
+    .hug-right {
+      animation: hugRight 1.7s ease-in-out infinite;
+    }
+
+    .draw-stroke {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      animation: drawLine 2.2s ease forwards;
+    }
+
+    @keyframes drawLine {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Music Toggle Only (No Setup Form) -->
+  <div class="fixed top-3 right-3 z-40">
+    <button
+      id="music-toggle-btn"
+      type="button"
+      title="Toggle Music & Sound"
+      class="px-3 py-1.5 rounded-full bg-white/90 hover:bg-white border-2 border-[#23191e] text-[#23191e] text-xs font-bold shadow-[0_3px_0_#23191e] transition flex items-center gap-1.5 cursor-pointer"
+    >
+      <span id="music-status-icon">🎵</span>
+      <span id="music-status-label">Music On</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 1: PLS ACCEPT THE GIFT (YES / NO)
+  ========================================================== -->
+  <section id="screen-accept" class="screen bg-[#f8f6f2]">
+    <div class="max-w-lg w-full flex flex-col items-center text-center">
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-wide text-[#1d1a1f] uppercase mb-4">
+        PLS ACCEPT THE GIFT
+      </h1>
+
+      <div class="relative w-52 h-48 sm:w-60 sm:h-56 flex items-center justify-center my-2">
+        <span class="floating-heart absolute top-2 left-6 text-rose-400 text-xl" style="animation-delay: 0s;">♥</span>
+        <span class="floating-heart absolute top-1 right-7 text-pink-400 text-lg" style="animation-delay: 0.7s;">♥</span>
+        <span class="floating-heart absolute top-12 left-2 text-rose-300 text-base" style="animation-delay: 1.3s;">♥</span>
+        <span class="floating-heart absolute top-10 right-2 text-pink-300 text-xl" style="animation-delay: 1.7s;">♥</span>
+
+        <svg class="penguin-hop w-44 h-44 sm:w-52 sm:h-52 overflow-visible" viewBox="0 0 200 200">
+          <ellipse cx="44" cy="108" rx="16" ry="30" transform="rotate(-38 44 108)" fill="#2b262d" stroke="#1d1a1f" stroke-width="3.5" />
+          <ellipse cx="156" cy="108" rx="16" ry="30" transform="rotate(38 156 108)" fill="#2b262d" stroke="#1d1a1f" stroke-width="3.5" />
+          <ellipse cx="78" cy="176" rx="18" ry="9" fill="#f59e0b" stroke="#1d1a1f" stroke-width="3" />
+          <ellipse cx="122" cy="176" rx="18" ry="9" fill="#f59e0b" stroke="#1d1a1f" stroke-width="3" />
+          <ellipse cx="100" cy="116" rx="52" ry="60" fill="#2b262d" stroke="#1d1a1f" stroke-width="4" />
+          <ellipse cx="100" cy="124" rx="35" ry="44" fill="#fffdf9" />
+          <circle cx="80" cy="78" r="19" fill="#fffdf9" />
+          <circle cx="120" cy="78" r="19" fill="#fffdf9" />
+          <path d="M72 78 Q80 70 88 78" stroke="#1d1a1f" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <path d="M112 78 Q120 70 128 78" stroke="#1d1a1f" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <ellipse cx="66" cy="88" rx="8" ry="5" fill="#fda4af" opacity="0.8" />
+          <ellipse cx="134" cy="88" rx="8" ry="5" fill="#fda4af" opacity="0.8" />
+          <polygon points="92,86 108,86 100,98" fill="#f59e0b" stroke="#1d1a1f" stroke-width="2.5" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="flex items-center justify-center gap-5 sm:gap-8 mt-5">
+        <button type="button" onclick="handleAcceptYes()" class="retro-btn px-9 sm:px-11 py-3.5 text-xl sm:text-2xl">
+          YES
+        </button>
+        <button type="button" onclick="handleAcceptNo()" class="retro-btn px-9 sm:px-11 py-3.5 text-xl sm:text-2xl">
+          NO
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 1B: WHY DID YOU CLICK NO! (TRY AGAIN)
+  ========================================================== -->
+  <section id="screen-no" class="screen bg-[#f8f6f2]">
+    <div class="max-w-md w-full flex flex-col items-center text-center">
+      <h2 class="text-3xl sm:text-5xl font-bold text-[#1d1a1f] uppercase mb-4">
+        WHY DID YOU CLICK NO!
+      </h2>
+
+      <div class="relative w-52 h-48 sm:w-60 sm:h-52 flex items-center justify-center my-2">
+        <svg class="sad-shake w-48 h-48 overflow-visible" viewBox="0 0 220 190">
+          <ellipse cx="110" cy="126" rx="76" ry="44" fill="#93c5fd" opacity="0.55" />
+          <circle cx="52" cy="108" r="7" fill="#60a5fa" />
+          <circle cx="168" cy="104" r="8" fill="#60a5fa" />
+          <circle cx="64" cy="152" r="5" fill="#3b82f6" />
+          <circle cx="156" cy="150" r="6" fill="#3b82f6" />
+          <ellipse cx="110" cy="116" rx="54" ry="44" fill="#2b262d" stroke="#1d1a1f" stroke-width="3.5" />
+          <ellipse cx="116" cy="122" rx="34" ry="28" fill="#fffdf9" />
+          <path d="M84 96 L98 104 L84 110" stroke="#1d1a1f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M126 96 L112 104 L126 110" stroke="#1d1a1f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M84 110 Q79 124 85 130 Q90 124 84 110 Z" fill="#38bdf8" />
+          <path d="M126 110 Q131 124 125 130 Q120 124 126 110 Z" fill="#38bdf8" />
+          <polygon points="100,106 110,106 105,114" fill="#f59e0b" stroke="#1d1a1f" stroke-width="2" />
+        </svg>
+      </div>
+
+      <button type="button" onclick="openScreen('screen-accept')" class="retro-btn px-9 py-3.5 text-xl sm:text-2xl mt-5">
+        TRY AGAIN
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 2: CHOOSE A PENGUIN HUB (3 PENGUINS)
+  ========================================================== -->
+  <section id="screen-hub" class="screen bg-[#f8f6f2]">
+    <div class="max-w-2xl w-full flex flex-col items-center text-center">
+      <h2 class="font-hand text-4xl sm:text-5xl font-bold text-[#c23b22] leading-tight">
+        Choose a penguin
+      </h2>
+      <p class="font-hand text-2xl sm:text-3xl font-bold text-[#c23b22] mb-6">
+        Each one has something special to say for Pompy
+      </p>
+
+      <div id="penguin-hub-grid" class="grid grid-cols-3 gap-3 sm:gap-7 w-full max-w-xl my-2"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 3 (PENGUIN 1): HAPPY BIRTHDAY SCENE + PHOTO CARD
+  ========================================================== -->
+  <section id="screen-gift-1" class="screen bg-[#faf8f5] !justify-start py-14 sm:py-8">
+    <div class="max-w-3xl w-full flex flex-col items-center gap-5 my-auto">
+      <div class="w-full bg-white border-[3px] border-[#23191e] rounded-3xl p-5 sm:p-7 shadow-[0_6px_0_#23191e] flex flex-col items-center text-center relative overflow-hidden">
+        <div class="flex items-center gap-3 mb-1">
+          <span class="text-2xl">🎉</span>
+          <h2 class="font-hand text-4xl sm:text-5xl font-bold text-[#be185d] tracking-wide">
+            HAPPY BIRTHDAY, POMPY!
+          </h2>
+          <span class="text-2xl">🎂</span>
+        </div>
+
+        <svg class="penguin-hop w-40 h-40 sm:w-44 sm:h-44 overflow-visible my-1" viewBox="0 0 180 180">
+          <polygon points="90,12 68,56 112,56" fill="#38bdf8" stroke="#1d1a1f" stroke-width="3" />
+          <circle cx="90" cy="11" r="6" fill="#fde047" stroke="#1d1a1f" stroke-width="2" />
+          <ellipse cx="90" cy="112" rx="46" ry="52" fill="#4b5563" stroke="#1d1a1f" stroke-width="3.5" />
+          <ellipse cx="90" cy="118" rx="31" ry="40" fill="#fffdf9" />
+          <path d="M68 78 Q75 71 82 78" stroke="#1d1a1f" stroke-width="3" fill="none" stroke-linecap="round" />
+          <path d="M98 78 Q105 71 112 78" stroke="#1d1a1f" stroke-width="3" fill="none" stroke-linecap="round" />
+          <polygon points="84,84 96,84 90,92" fill="#f59e0b" stroke="#1d1a1f" stroke-width="2" />
+          <rect x="64" y="108" width="52" height="32" rx="6" fill="#fde68a" stroke="#1d1a1f" stroke-width="3" />
+          <path d="M64 115 Q77 124 90 115 T116 115" fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round" />
+          <rect x="87" y="92" width="6" height="16" fill="#fb7185" stroke="#1d1a1f" stroke-width="2" />
+          <path d="M90 80 C95 86, 94 92, 90 92 C86 92, 85 86, 90 80 Z" fill="#fbbf24" />
+        </svg>
+
+        <button
+          type="button"
+          onclick="scrollToBdayCard()"
+          class="mt-2 px-5 py-2 rounded-full bg-rose-100 hover:bg-rose-200 border-2 border-[#23191e] text-rose-900 text-xs sm:text-sm font-bold transition cursor-pointer"
+        >
+          Read Pompy's Birthday Card ↓
+        </button>
+      </div>
+
+      <div
+        id="bday-letter-card"
+        class="notebook-bg w-full bg-[#fffdf9] border-[3px] border-[#23191e] rounded-3xl p-5 sm:p-7 shadow-[0_6px_0_#23191e]"
+      >
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div class="w-44 h-44 sm:w-52 sm:h-52 relative flex items-center justify-center">
+              <svg class="w-full h-full drop-shadow-md" viewBox="0 0 200 200">
+                <defs>
+                  <clipPath id="heartClip">
+                    <path d="M100 176 C35 132, 12 92, 12 58 C12 30, 34 12, 60 12 C78 12, 92 22, 100 35 C108 22, 122 12, 140 12 C166 12, 188 30, 188 58 C188 92, 165 132, 100 176 Z" />
+                  </clipPath>
+                </defs>
+                <g id="bday-heart-photo-group" clip-path="url(#heartClip)"></g>
+                <path
+                  d="M100 176 C35 132, 12 92, 12 58 C12 30, 34 12, 60 12 C78 12, 92 22, 100 35 C108 22, 122 12, 140 12 C166 12, 188 30, 188 58 C188 92, 165 132, 100 176 Z"
+                  fill="none"
+                  stroke="#f472b6"
+                  stroke-width="5"
+                />
+              </svg>
+            </div>
+            <p id="bday-card-name" class="font-hand text-3xl font-bold text-[#1d1a1f] mt-1">
+              Pompy
+            </p>
+          </div>
+
+          <div class="md:col-span-7 bg-white/85 rounded-2xl p-4 sm:p-5 border-2 border-stone-200">
+            <h3 class="font-hand text-3xl sm:text-4xl font-bold text-[#d9380f] mb-2">
+              Happy Birthday, Pompy!
+            </h3>
+            <p id="bday-card-message" class="font-hand text-xl sm:text-2xl text-stone-800 leading-snug whitespace-pre-line"></p>
+            <p class="font-hand text-xl text-rose-700 font-bold mt-3 text-right">
+              — <span id="bday-card-sender">Your Love</span> ♥
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pb-4">
+        <button type="button" onclick="openScreen('screen-hub')" class="retro-btn px-7 py-3 text-base">
+          ← Choose Another Penguin
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 4 (PENGUIN 2): PHOTO COLLAGE & "WILL YOU BE MINE?"
+  ========================================================== -->
+  <section id="screen-gift-2" class="screen bg-[#faf8f5] !justify-start py-14 sm:py-8">
+    <div class="max-w-3xl w-full flex flex-col items-center gap-5 my-auto">
+      <div class="w-full bg-[#fffdf9] border-[3px] border-[#23191e] rounded-3xl p-5 sm:p-7 shadow-[0_6px_0_#23191e] text-center">
+        <div class="flex items-center justify-center gap-2 mb-3">
+          <span class="text-xl">📷</span>
+          <h2 id="collage-heading" class="font-hand text-3xl sm:text-5xl font-bold text-[#be185d]">
+            Beautiful Pompy
+          </h2>
+          <span class="text-xl">♥</span>
+        </div>
+
+        <div id="collage-grid" class="grid grid-cols-2 sm:grid-cols-2 gap-3.5 my-3"></div>
+      </div>
+
+      <div class="w-full bg-[#fffdf9] border-[3px] border-[#23191e] rounded-3xl p-5 sm:p-7 shadow-[0_6px_0_#23191e] text-center">
+        <h3 id="question-heading" class="font-hand text-3xl sm:text-5xl font-bold text-[#b91c1c] mb-3">
+          Will you be mine, Pompy?
+        </h3>
+        <div id="question-photo-row" class="flex flex-wrap items-center justify-center gap-3 my-3"></div>
+        <div
+          id="question-answer-banner"
+          class="hidden mt-3 px-4 py-2 rounded-full bg-rose-100 border-2 border-[#23191e] text-rose-900 font-bold text-sm inline-block"
+        >
+          Yay!! Best answer ever, Pompy 💖
+        </div>
+        <div class="mt-3">
+          <button type="button" onclick="celebrateQuestionYes()" class="retro-btn px-7 py-2.5 text-base">
+            Yes, Always! ♥
+          </button>
+        </div>
+      </div>
+
+      <button type="button" onclick="openScreen('screen-hub')" class="retro-btn px-7 py-3 text-base mb-4">
+        ← Choose Another Penguin
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 5 (PENGUIN 3): VIRTUAL HUG + "I LOVE YOU"
+  ========================================================== -->
+  <section id="screen-gift-3" class="screen bg-[#faf8f5] !justify-start py-14 sm:py-8">
+    <div class="max-w-2xl w-full flex flex-col items-center gap-5 my-auto">
+      <div class="w-full bg-[#fffdf9] border-[3px] border-[#23191e] rounded-3xl p-5 sm:p-7 shadow-[0_6px_0_#23191e] flex flex-col items-center text-center">
+        <h2 class="font-hand text-3xl sm:text-5xl font-bold text-[#be185d]">
+          Virtual hug for ya, Pompy!
+        </h2>
+        <p id="hug-subtext" class="font-hand text-2xl sm:text-4xl font-bold text-[#be185d] mt-1">
+          I MISS YOU
+        </p>
+
+        <div class="relative w-56 h-36 sm:w-64 sm:h-40 flex items-center justify-center my-3">
+          <span class="floating-heart -top-1 left-12 text-rose-500 text-lg">♥</span>
+          <span class="floating-heart top-0 right-12 text-pink-500 text-xl" style="animation-delay: 0.6s;">♥</span>
+
+          <svg class="hug-left w-24 h-28" viewBox="0 0 110 120">
+            <circle cx="52" cy="46" r="26" fill="#facc15" stroke="#1d1a1f" stroke-width="3" />
+            <ellipse cx="52" cy="86" rx="28" ry="26" fill="#facc15" stroke="#1d1a1f" stroke-width="3" />
+            <circle cx="44" cy="42" r="3" fill="#1d1a1f" />
+            <circle cx="62" cy="42" r="3" fill="#1d1a1f" />
+            <ellipse cx="52" cy="49" rx="5" ry="3.5" fill="#fb7185" />
+          </svg>
+
+          <svg class="hug-right w-24 h-28 -ml-4" viewBox="0 0 110 120">
+            <circle cx="58" cy="46" r="26" fill="#f1f5f9" stroke="#1d1a1f" stroke-width="3" />
+            <ellipse cx="58" cy="86" rx="28" ry="26" fill="#f1f5f9" stroke="#1d1a1f" stroke-width="3" />
+            <circle cx="48" cy="42" r="3" fill="#1d1a1f" />
+            <circle cx="66" cy="42" r="3" fill="#1d1a1f" />
+            <ellipse cx="58" cy="49" rx="5" ry="3.5" fill="#fb7185" />
+          </svg>
+        </div>
+
+        <button
+          type="button"
+          onclick="replayHandDrawnLove()"
+          class="px-4 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 border-2 border-[#23191e] text-xs font-bold text-[#1d1a1f] transition cursor-pointer"
+        >
+          Replay Writing Animation ✍️
+        </button>
+      </div>
+
+      <div class="w-full rounded-3xl border-[3px] border-[#23191e] overflow-hidden shadow-[0_6px_0_#23191e] bg-[#fff7ed]">
+        <div class="h-4 bg-[#f97316]"></div>
+        <div id="hand-drawn-love-container" class="py-7 px-4 flex flex-col items-center justify-center bg-[#fffbf5]">
+          <svg id="hand-drawn-love-svg" class="w-full max-w-md h-36 sm:h-44 overflow-visible" viewBox="0 0 420 170">
+            <g fill="none" stroke="#ea7b5c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+              <path class="draw-stroke" style="animation-delay: 0.1s;" d="M 55 24 L 52 72" />
+              <path class="draw-stroke" style="animation-delay: 0.35s;" d="M 102 22 L 99 72 L 134 70" />
+              <path class="draw-stroke" style="animation-delay: 0.6s;" d="M 166 26 C 148 28, 146 68, 168 70 C 188 72, 190 28, 166 26 Z" />
+              <path class="draw-stroke" style="animation-delay: 0.85s;" d="M 204 28 L 222 70 L 244 26" />
+              <path class="draw-stroke" style="animation-delay: 1.1s;" d="M 294 26 L 260 28 L 258 70 L 292 69 M 260 48 L 284 47" />
+              <path class="draw-stroke" style="animation-delay: 1.35s;" d="M 118 98 L 136 124 L 156 96 M 136 124 L 133 156" />
+              <path class="draw-stroke" style="animation-delay: 1.6s;" d="M 192 104 C 172 106, 170 148, 194 150 C 216 152, 216 104, 192 104 Z" />
+              <path class="draw-stroke" style="animation-delay: 1.85s;" d="M 236 102 L 235 142 C 235 152, 266 152, 267 140 L 268 100" />
+            </g>
+          </svg>
+          <p id="final-custom-caption" class="font-hand text-2xl sm:text-3xl font-bold text-[#c2410c] -mt-1"></p>
+        </div>
+        <div class="h-4 bg-[#f97316]"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
+        <button type="button" onclick="openScreen('screen-hub')" class="retro-btn px-7 py-3 text-base">
+          ← Choose Another Penguin
+        </button>
+        <button type="button" onclick="exitToFirstScreen()" class="retro-btn px-7 py-3 text-base">
+          Exit to Start ↺
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div
+    id="toast-banner"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#23191e] text-white text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    Updated!
+  </div>
+
+  <script>
+    const DEFAULT_GIFT_DATA = {
+      recipient: 'Pompy',
+      sender: 'Your Love',
+      bdayMessage:
+        'Happy Birthday, Pompy! Wishing you a day filled with smiles, warmth, sweet surprises, and all the happiness your heart holds.\n\nYou make every moment brighter just by being yourself.',
+      collageTitle: 'Beautiful Pompy',
+      question: 'Will you be mine, Pompy?',
+      hugLine: 'I MISS YOU',
+      finalWords: 'I LOVE YOU, POMPY',
+      photos: [
+        'WhatsApp Image 2026-11-29 at 9.46.00 PM (1).jpeg',
+        'WhatsApp Image 2026-11-29 at 9.46.00 PM (2).jpeg',
+        'WhatsApp Image 2026-11-29 at 9.46.01 PM.jpeg',
+        'WhatsApp Image 2026-11-29 at 9.46.00 PM.jpeg',
+      ],
+    };
+
+    const PENGUIN_HUB_ITEMS = [
+      { id: 1, label: 'Gift #1 🎂' },
+      { id: 2, label: 'Gift #2 📸' },
+      { id: 3, label: 'Gift #3 🤗' },
+    ];
+
+    const COLLAGE_LABELS = ['Sweet Smile', 'Bright Eyes', 'Warm Grace', 'Lovely Moment'];
+
+    const PHOTO_THEMES = [
+      { a: '#fde68a', b: '#fda4af', label: 'Pompy 1' },
+      { a: '#fbcfe8', b: '#c4b5fd', label: 'Pompy 2' },
+      { a: '#bae6fd', b: '#fde68a', label: 'Pompy 3' },
+      { a: '#fed7aa', b: '#fda4af', label: 'Pompy 4' },
+    ];
+
+    const giftData = structuredClone(DEFAULT_GIFT_DATA);
+    let currentScreenId = 'screen-accept';
+
+    let musicEnabled = true;
+    let audioCtx = null;
+    let bgMusicTimer = null;
+    let bgMusicPlaying = false;
+
+    function escapeAttr(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playClickSfx(kind = 'pop') {
+      if (!musicEnabled) return;
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (kind === 'yes') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (kind === 'sad') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.32);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(620, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.13);
+        }
+      } catch {
+        // Ignore audio errors when autoplay is blocked
+      }
+    }
+
+    function stopRomanticSong() {
+      bgMusicPlaying = false;
+      clearTimeout(bgMusicTimer);
+      bgMusicTimer = null;
+    }
+
+    function startRomanticSong() {
+      if (!musicEnabled) return;
+      stopRomanticSong();
+
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        bgMusicPlaying = true;
+
+        const phrase = [
+          { f: 392.0, d: 0.42 },
+          { f: 440.0, d: 0.38 },
+          { f: 493.88, d: 0.48 },
+          { f: 587.33, d: 0.55 },
+          { f: 523.25, d: 0.45 },
+          { f: 493.88, d: 0.42 },
+          { f: 440.0, d: 0.65 },
+          { f: 392.0, d: 0.42 },
+          { f: 440.0, d: 0.38 },
+          { f: 493.88, d: 0.48 },
+          { f: 392.0, d: 0.72 },
+        ];
+
+        let t = audioCtx.currentTime + 0.05;
+        phrase.forEach((note) => {
+          const osc = audioCtx.createOscillator();
+          const pad = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          const padG = audioCtx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(note.f, t);
+
+          pad.type = 'sine';
+          pad.frequency.setValueAtTime(note.f * 0.5, t);
+          padG.gain.setValueAtTime(0.25, t);
+
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.11, t + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0008, t + note.d * 0.96);
+
+          osc.connect(g);
+          pad.connect(padG);
+          padG.connect(g);
+          g.connect(audioCtx.destination);
+
+          osc.start(t);
+          pad.start(t);
+          osc.stop(t + note.d);
+          pad.stop(t + note.d);
+
+          t += note.d;
+        });
+
+        const loopMs = Math.max(600, (t - audioCtx.currentTime) * 1000);
+        bgMusicTimer = setTimeout(() => {
+          if (bgMusicPlaying && musicEnabled) {
+            startRomanticSong();
+          }
+        }, loopMs);
+      } catch {
+        bgMusicPlaying = false;
+      }
+    }
+
+    document.getElementById('music-toggle-btn').addEventListener('click', () => {
+      musicEnabled = !musicEnabled;
+      document.getElementById('music-status-icon').textContent = musicEnabled ? '🎵' : '🔇';
+      document.getElementById('music-status-label').textContent = musicEnabled ? 'Music On' : 'Muted';
+
+      if (!musicEnabled) {
+        stopRomanticSong();
+      } else if (!bgMusicPlaying) {
+        startRomanticSong();
+      }
+      showToast(musicEnabled ? 'Music & sound enabled' : 'Muted');
+    });
+
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    const confettiBits = [];
+    const CONFETTI_COLORS = ['#f43f5e', '#f59e0b', '#38bdf8', '#ec4899', '#a855f7', '#22c55e'];
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function burstConfetti(total = 70, cx = confettiCanvas.width / 2, cy = confettiCanvas.height * 0.4) {
+      for (let i = 0; i < total; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 2.5 + Math.random() * 8;
+        confettiBits.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 2.5,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 4,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10,
+          alpha: 1,
+        });
+      }
+    }
+
+    function renderConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      for (let i = confettiBits.length - 1; i >= 0; i--) {
+        const b = confettiBits[i];
+        b.vx *= 0.98;
+        b.vy = b.vy * 0.98 + 0.16;
+        b.x += b.vx;
+        b.y += b.vy;
+        b.rot += b.vRot;
+        b.alpha -= 0.01;
+
+        if (b.alpha <= 0 || b.y > confettiCanvas.height + 20) {
+          confettiBits.splice(i, 1);
+          continue;
+        }
+
+        cCtx.save();
+        cCtx.translate(b.x, b.y);
+        cCtx.rotate((b.rot * Math.PI) / 180);
+        cCtx.globalAlpha = Math.max(0, b.alpha);
+        cCtx.fillStyle = b.color;
+        cCtx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+        cCtx.restore();
+      }
+
+      requestAnimationFrame(renderConfetti);
+    }
+    renderConfetti();
+
+    function renderPenguinHub() {
+      const grid = document.getElementById('penguin-hub-grid');
+      if (!grid) return;
+
+      grid.innerHTML = '';
+      PENGUIN_HUB_ITEMS.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `p-card-${item.id}`;
+        btn.className = 'penguin-choice relative flex flex-col items-center cursor-pointer focus:outline-none';
+        btn.onclick = () => openPenguinGift(item.id);
+        btn.innerHTML = `
+          <span class="visited-badge opacity-0 transition-opacity px-2 py-0.5 rounded-full bg-amber-200 border border-[#1d1a1f] text-[10px] font-bold text-[#1d1a1f] mb-1">
+            ✓ Opened
+          </span>
+          <svg class="w-24 h-36 sm:w-32 sm:h-44 overflow-visible" viewBox="0 0 140 190">
+            <ellipse cx="52" cy="176" rx="14" ry="7" fill="#f59e0b" stroke="#1d1a1f" stroke-width="2.5" />
+            <ellipse cx="88" cy="176" rx="14" ry="7" fill="#f59e0b" stroke="#1d1a1f" stroke-width="2.5" />
+            <ellipse cx="70" cy="112" rx="42" ry="56" fill="#2b262d" stroke="#1d1a1f" stroke-width="3.5" />
+            <ellipse cx="70" cy="118" rx="28" ry="42" fill="#fffdf9" />
+            <circle cx="55" cy="76" r="14" fill="#fffdf9" />
+            <circle cx="85" cy="76" r="14" fill="#fffdf9" />
+            <circle cx="55" cy="76" r="4.5" fill="#1d1a1f" />
+            <circle cx="85" cy="76" r="4.5" fill="#1d1a1f" />
+            <circle cx="53.5" cy="74.5" r="1.5" fill="#fff" />
+            <circle cx="83.5" cy="74.5" r="1.5" fill="#fff" />
+            <polygon points="64,82 76,82 70,91" fill="#f59e0b" stroke="#1d1a1f" stroke-width="2" />
+            <rect x="44" y="102" width="52" height="44" rx="6" fill="#fbcfe8" stroke="#1d1a1f" stroke-width="3" />
+            <rect x="66" y="102" width="8" height="44" fill="#f472b6" />
+            <path d="M70 102 C58 90, 54 100, 70 102 C86 100, 82 90, 70 102 Z" fill="#f472b6" stroke="#1d1a1f" stroke-width="2" />
+          </svg>
+          <span class="mt-1 text-xs sm:text-sm font-bold text-stone-700">${escapeAttr(item.label)}</span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function openScreen(screenId) {
+      document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      const el = document.getElementById(screenId);
+      if (el) {
+        el.classList.add('active');
+        el.scrollTop = 0;
+        currentScreenId = screenId;
+      }
+
+      renderAllGiftViews();
+      if (musicEnabled && !bgMusicPlaying) {
+        startRomanticSong();
+      }
+
+      if (screenId === 'screen-gift-1') {
+        burstConfetti(65, confettiCanvas.width / 2, confettiCanvas.height * 0.25);
+      } else if (screenId === 'screen-gift-3') {
+        replayHandDrawnLove();
+      }
+    }
+
+    function handleAcceptYes() {
+      playClickSfx('yes');
+      burstConfetti(75, confettiCanvas.width / 2, confettiCanvas.height * 0.45);
+      setTimeout(() => openScreen('screen-hub'), 260);
+    }
+
+    function handleAcceptNo() {
+      playClickSfx('sad');
+      openScreen('screen-no');
+    }
+
+    function openPenguinGift(num) {
+      playClickSfx('pop');
+      const badge = document.getElementById(`p-card-${num}`);
+      if (badge) badge.classList.add('visited');
+      openScreen(`screen-gift-${num}`);
+    }
+
+    function exitToFirstScreen() {
+      playClickSfx('pop');
+      openScreen('screen-accept');
+    }
+
+    function scrollToBdayCard() {
+      playClickSfx('pop');
+      const card = document.getElementById('bday-letter-card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function celebrateQuestionYes() {
+      playClickSfx('yes');
+      burstConfetti(80, confettiCanvas.width / 2, confettiCanvas.height * 0.55);
+      const banner = document.getElementById('question-answer-banner');
+      if (banner) banner.classList.remove('hidden');
+    }
+
+    function replayHandDrawnLove() {
+      const container = document.getElementById('hand-drawn-love-container');
+      if (!container) return;
+      container.querySelectorAll('.draw-stroke').forEach((st) => {
+        st.style.animation = 'none';
+        void st.offsetWidth;
+        st.style.animation = '';
+      });
+    }
+
+    function getFallbackPhotoSVG(index) {
+      const t = PHOTO_THEMES[index % PHOTO_THEMES.length];
+      return `
+        <svg class="w-full h-full" viewBox="0 0 180 180">
+          <defs>
+            <linearGradient id="phGrad${index}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${t.a}" />
+              <stop offset="100%" stop-color="${t.b}" />
+            </linearGradient>
+          </defs>
+          <rect width="180" height="180" fill="url(#phGrad${index})" />
+          <circle cx="90" cy="74" r="24" fill="#fffdf9" stroke="#23191e" stroke-width="2.5" />
+          <path d="M52 146 C52 110, 128 110, 128 146 Z" fill="#fffdf9" stroke="#23191e" stroke-width="2.5" />
+          <text x="90" y="168" text-anchor="middle" fill="#23191e" font-size="14" font-family="Caveat">${escapeAttr(t.label)} ♥</text>
+        </svg>
+      `;
+    }
+
+    function renderPhotoOrFallback(photoSrc, index, imgClass = 'w-full h-36 sm:h-44 object-cover rounded-xl') {
+      if (!photoSrc) {
+        return `<div class="${imgClass} overflow-hidden">${getFallbackPhotoSVG(index)}</div>`;
+      }
+      return `
+        <img
+          src="${escapeAttr(photoSrc)}"
+          alt="Pompy photo ${index + 1}"
+          class="${imgClass}"
+          onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: '${imgClass} overflow-hidden', innerHTML: getFallbackPhotoSVG(${index}) }))"
+        />
+      `;
+    }
+
+    function renderAllGiftViews() {
+      const rec = giftData.recipient;
+      const snd = giftData.sender;
+
+      document.getElementById('bday-card-name').textContent = rec;
+      document.getElementById('bday-card-message').textContent = giftData.bdayMessage;
+      document.getElementById('bday-card-sender').textContent = snd;
+
+      const heartPhotoGroup = document.getElementById('bday-heart-photo-group');
+      if (giftData.photos[0]) {
+        heartPhotoGroup.innerHTML = `
+          <image
+            href="${escapeAttr(giftData.photos[0])}"
+            x="0"
+            y="0"
+            width="200"
+            height="200"
+            preserveAspectRatio="xMidYMid slice"
+          />
+        `;
+      } else {
+        heartPhotoGroup.innerHTML = `
+          <rect x="0" y="0" width="200" height="200" fill="#ffe4e6" />
+          <circle cx="100" cy="82" r="28" fill="#fffdf9" stroke="#be185d" stroke-width="3" />
+          <path d="M58 158 C58 118, 142 118, 142 158 Z" fill="#fffdf9" stroke="#be185d" stroke-width="3" />
+        `;
+      }
+
+      document.getElementById('collage-heading').textContent = giftData.collageTitle;
+      const collageGrid = document.getElementById('collage-grid');
+      collageGrid.innerHTML = '';
+
+      for (let i = 0; i < giftData.photos.length; i++) {
+        const box = document.createElement('div');
+        box.className = 'bg-white border-2 border-[#23191e] rounded-2xl p-2 shadow-sm flex flex-col items-center';
+        box.innerHTML = `
+          ${renderPhotoOrFallback(giftData.photos[i], i, 'w-full h-40 sm:h-48 object-cover rounded-xl')}
+          <span class="font-hand text-xl font-bold text-rose-700 mt-1">${COLLAGE_LABELS[i] || 'Pompy'} ♥</span>
+        `;
+        collageGrid.appendChild(box);
+      }
+
+      document.getElementById('question-heading').textContent = giftData.question;
+      const qRow = document.getElementById('question-photo-row');
+      qRow.innerHTML = '';
+
+      [0, 1].forEach((idx) => {
+        const frame = document.createElement('div');
+        frame.className = 'w-28 h-28 sm:w-32 sm:h-32 rounded-2xl border-2 border-[#23191e] overflow-hidden bg-white shadow-sm';
+        frame.innerHTML = giftData.photos[idx]
+          ? `<img src="${escapeAttr(giftData.photos[idx])}" alt="Pompy memory ${idx + 1}" class="w-full h-full object-cover" />`
+          : getFallbackPhotoSVG(idx);
+        qRow.appendChild(frame);
+      });
+
+      document.getElementById('hug-subtext').textContent = giftData.hugLine;
+      document.getElementById('final-custom-caption').textContent = `${giftData.finalWords} — ${snd}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    renderPenguinHub();
+    renderAllGiftViews();
+    openScreen('screen-accept');
+  </script>
+</body>
+</html>
+```[cite: 2, 4, 5, 6, 7]
+
+<ElicitationsGroup message="Need adjustments for Pompy's page?">
+  <Elicitation label="Different photo filenames" query="I renamed the four photos in my folder. Can you update the filenames for Pompy's gift page?"/>
+  <Elicitation label="Custom birthday note" query="Can you rewrite the birthday message and love note specifically for Pompy?"/>
+</ElicitationsGroup>
+
+<FollowUp label="Want me to add Pompy's name to the hand-drawn SVG animation too?" query="Yes, add Pompy's name to the hand-drawn SVG animation on the final screen."/>
